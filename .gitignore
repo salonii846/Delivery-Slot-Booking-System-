@@ -1,0 +1,5 @@
+# Ignore local browser and system files
+.DS_Store
+Thumbs.db
+node_modules/
+dist/

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Slot Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Delivery Slot Booking</h1>
+      <p>Book a delivery slot before it fills up. The app prevents overbooking and suggests the next available slot.</p>
+      <div class="dashboard" id="dashboard">
+        <div class="dash-item">📦 <span id="total-slots">-</span></div>
+        <div class="dash-item">✅ <span id="available-slots">-</span></div>
+        <div class="dash-item">❌ <span id="full-slots">-</span></div>
+        <div class="dash-item">🚚 <span id="total-bookings">-</span></div>
+      </div>
+      <div class="controls">
+        <label for="filter-select">Show:</label>
+        <select id="filter-select">
+          <option value="all">All slots</option>
+          <option value="available">Available only</option>
+          <option value="full">Full slots</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Available Slots</h2>
+      <div id="slot-list" class="slot-list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>😔 No delivery slots available today.</p>
+        <p>Please try again later.</p>
+      </div>
+    </section>
+
+    <section class="panel booking-panel">
+      <h2>Book a Slot</h2>
+      <form id="booking-form">
+        <label for="slot-select">Choose a slot</label>
+        <select id="slot-select" required></select>
+        <button type="submit">Book Slot</button>
+      </form>
+      <div id="booking-message" class="message"></div>
+      <div id="suggestion" class="suggestion"></div>
+      <div class="booking-actions">
+        <button id="download-bookings">📄 Download Bookings (CSV)</button>
+        <button id="reset-slots">🔄 Reset Slots</button>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <h2>Booking History</h2>
+      <table id="history-table" class="history-table">
+        <thead><tr><th>Slot</th><th>Booked At</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h3>Future Improvements</h3>
+      <ul>
+        <li>User authentication</li>
+        <li>Real-time multi-user booking</li>
+        <li>Database integration</li>
+        <li>Email/SMS notifications</li>
+        <li>Admin dashboard</li>
+      </ul>
+    </section>
+
+    <div id="toasts" aria-live="polite" class="toasts"></div>
+
+    <div id="confirm-modal" class="modal" hidden>
+      <div class="modal-content">
+        <p id="confirm-text">Confirm booking?</p>
+        <div class="modal-actions">
+          <button id="cancel-confirm" type="button">Cancel</button>
+          <button id="confirm-book" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Slots are saved in your browser using local storage.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
